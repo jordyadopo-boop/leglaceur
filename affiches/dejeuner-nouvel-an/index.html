@@ -4,221 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1333">
 <title>Déjeuner du Nouvel An — 02 janvier 2027</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,500&family=Playfair+Display+SC:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b1f4a; --bg2:#102a63; --panel:#1b3f8f; --deep:#071533;
-    --gold:#e6bf5c; --gold2:#f3d98c; --ice:#a9c8ff; --sky:#5f9bff; --white:#fff;
-  }
+  :root{--deep:#071533;--gold:#e6bf5c;--gold2:#f3d98c;--ice:#a9c8ff}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:var(--deep)}
-  .poster{
-    width:1333px;height:2000px;position:relative;overflow:hidden;color:#fff;
-    font-family:'Playfair Display',serif;
-    /* bleu mâtiné : bleu profond moucheté */
-    background:
-      radial-gradient(ellipse 60% 40% at 20% 15%, rgba(95,155,255,.18), transparent 70%),
-      radial-gradient(ellipse 50% 35% at 85% 55%, rgba(95,155,255,.12), transparent 70%),
-      radial-gradient(ellipse 70% 40% at 30% 90%, rgba(120,170,255,.10), transparent 70%),
-      linear-gradient(180deg,#0d2457 0%,#0b1f4a 45%,#0a1c44 100%);
-  }
-  .poster::before{ /* grain / marbrure */
-    content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .75  0 0 0 0 1  0 0 0 1.4 -.4'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
-    background-size:600px 600px;
-  }
+  .poster{width:1333px;height:2000px;position:relative;overflow:hidden;color:#fff;font-family:'Playfair Display',serif;
+    background:radial-gradient(ellipse 60% 40% at 20% 12%,rgba(95,155,255,.18),transparent 70%),
+      radial-gradient(ellipse 50% 35% at 85% 55%,rgba(95,155,255,.12),transparent 70%),
+      linear-gradient(180deg,#0d2457 0%,#0b1f4a 45%,#0a1c44 100%)}
+  .poster::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .75  0 0 0 0 1  0 0 0 1.4 -.4'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");background-size:600px 600px}
   .band{position:absolute;top:0;right:0;width:122px;height:100%;border-left:4px solid var(--gold)}
-  .main{position:absolute;left:0;top:0;width:1207px;height:100%;padding:0 38px}
-  .flower{position:absolute;left:22px;top:52px;width:50px;opacity:.7}
-
-  header{text-align:center;padding-top:50px}
-  .kicker{font-family:'Playfair Display SC',serif;color:var(--gold);letter-spacing:.32em;font-size:24px}
-  h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:132px;line-height:1.05;margin-top:6px;
-     text-shadow:0 4px 18px rgba(0,0,0,.35)}
-  h1 .amp{color:var(--gold)}
-  .date{font-size:30px;letter-spacing:.14em;margin-top:6px;color:#e9efff}
+  .main{position:absolute;left:0;top:0;width:1207px;height:100%;padding:0 41px}
+  header{text-align:center;padding-top:38px}
+  .kicker{font-family:'Playfair Display SC',serif;color:var(--gold);letter-spacing:.32em;font-size:22px}
+  h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:116px;line-height:1.05;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+  h1 .g{color:var(--gold)}
+  .date{font-size:28px;letter-spacing:.14em;color:#e9efff}
   .date b{color:var(--gold);font-weight:800}
-  .hours{display:inline-flex;gap:16px;align-items:center;margin-top:18px;padding:10px 30px;border:2px solid var(--gold);
-         border-radius:40px;font-size:28px;font-weight:600;color:var(--gold2);background:rgba(7,21,51,.35)}
-  .hours span{color:#fff;font-weight:400;font-style:italic}
-  h2{font-weight:800;color:var(--gold);font-size:60px;margin-top:30px}
-  .sub{font-style:italic;font-size:27px;color:#e9efff;margin-top:4px}
-  .sub b{font-style:normal;color:var(--ice)}
-
-  .map{margin:30px 4px 0;height:600px;border-radius:28px;border:3px solid var(--gold);position:relative;overflow:hidden;
-       box-shadow:0 0 0 10px rgba(230,191,92,.12), 0 20px 50px rgba(0,0,0,.4);background:#173a86}
-  .map svg{display:block}
-
-  .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;margin-top:34px;padding:0 10px}
-  .label{font-family:'Playfair Display SC',serif;color:var(--gold);letter-spacing:.3em;font-size:22px;margin-bottom:16px}
-  ol{list-style:none}
-  li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;margin-bottom:17px}
-  .num{width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--deep);font-weight:800;font-size:19px;
-       display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(230,191,92,.25);margin-top:2px}
-  .num.home{background:#fff;color:var(--bg);font-size:20px;box-shadow:0 0 0 4px var(--gold)}
-  li strong{font-size:25px;font-weight:700;display:block;line-height:1.2}
-  li em{font-size:19px;color:#c9d7f5;font-style:normal}
-
-  .card{border:2px solid var(--gold);border-radius:22px;padding:26px 28px;background:rgba(7,21,51,.45)}
-  .card .row{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
-  .card .ico{width:44px;height:44px;flex:none;border-radius:50%;background:rgba(230,191,92,.15);border:1.5px solid var(--gold);
-             display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:22px}
-  .card .t{font-size:16px;letter-spacing:.2em;color:var(--gold);font-family:'Playfair Display SC',serif}
-  .card .v{font-size:25px;font-weight:700;line-height:1.25}
-  .card .v small{display:block;font-size:20px;font-weight:400;font-style:italic;color:#c9d7f5}
-  .note{margin-top:20px;font-style:italic;font-size:20px;line-height:1.45;color:#dfe8ff}
-  .note b{color:var(--gold);font-style:normal}
-
-  footer{position:absolute;left:38px;right:38px;bottom:46px;text-align:center}
-  footer .big{font-size:36px;font-weight:700}
-  footer .addr{font-size:25px;color:#dfe8ff;margin-top:6px}
-  footer .wish{font-family:'Great Vibes',cursive;color:var(--gold);font-size:52px;margin-top:6px}
-  .credit{position:absolute;left:50px;bottom:14px;font-family:Arial,sans-serif;font-size:13px;color:#7f97c9}
+  .hours{display:inline-block;margin-top:12px;padding:6px 28px;border:2px solid var(--gold);border-radius:40px;font-size:25px;font-weight:600;color:var(--gold2)}
+  .ttl{display:flex;align-items:baseline;justify-content:space-between;margin:22px 6px 10px}
+  .ttl h2{font-weight:800;color:var(--gold);font-size:40px}
+  .ttl p{font-style:italic;font-size:20px;color:#dfe8ff}
+  .map{border-radius:22px;border:3px solid var(--gold);overflow:hidden;box-shadow:0 0 0 8px rgba(230,191,92,.12),0 16px 40px rgba(0,0,0,.4);line-height:0}
+  .label{font-family:'Playfair Display SC',serif;color:var(--gold);letter-spacing:.3em;font-size:20px;margin:20px 6px 10px}
+  svg text{font-family:'Playfair Display',serif}
+  .com{font-family:'Playfair Display SC',serif!important;font-weight:700;font-size:19px;letter-spacing:1.5px;fill:#fff;paint-order:stroke;stroke:#071533;stroke-width:5px}
+  .km{font-family:'Playfair Display',serif;font-size:15px;fill:var(--gold2);letter-spacing:0}
+  .dest{font-weight:800;font-size:19px;fill:#fff;paint-order:stroke;stroke:#071533;stroke-width:5px}
+  .zoom{font-style:italic;font-size:15px;fill:var(--gold2);paint-order:stroke;stroke:#071533;stroke-width:4px}
+  .water{font-style:italic;font-size:26px;letter-spacing:3px;fill:#cfe0ff;opacity:.85}
+  .lg{font-size:16px;fill:#fff}
+  .n{font-weight:800;font-size:20px;fill:#071533}
+  .na{font-weight:800;font-size:15px;fill:#071533}
+  .lb{font-weight:800;font-size:21px;fill:#fff;paint-order:stroke;stroke:#071533;stroke-width:6px}
+  .sm{font-weight:700;font-size:16px;fill:#dfe8ff;paint-order:stroke;stroke:#071533;stroke-width:5px}
+  .arr{font-style:italic;font-weight:600;font-size:18px;fill:var(--ice);paint-order:stroke;stroke:#071533;stroke-width:5px}
+  .turn{font-style:italic;font-weight:700;font-size:19px;fill:var(--gold2);paint-order:stroke;stroke:#071533;stroke-width:5px}
+  .var{font-weight:800;font-size:19px;fill:var(--ice);paint-order:stroke;stroke:#071533;stroke-width:6px}
+  .vars{font-style:italic;font-size:16px;fill:#dfe8ff;paint-order:stroke;stroke:#071533;stroke-width:5px}
+  .dest2{font-weight:800;font-size:24px;fill:#fff;paint-order:stroke;stroke:#071533;stroke-width:6px}
+  .addr{font-style:italic;font-weight:600;font-size:18px;fill:var(--gold2);paint-order:stroke;stroke:#071533;stroke-width:5px}
+  ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:36px;row-gap:14px;padding:0 6px}
+  li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start}
+  .num{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--deep);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .num.a{background:var(--ice);font-size:15px}
+  .num.h{background:#fff;color:#173a86;box-shadow:0 0 0 3px var(--gold)}
+  li strong{font-size:23px;font-weight:700;display:block;line-height:1.2}
+  li em{font-size:18px;color:#c9d7f5;font-style:normal;line-height:1.3;display:block}
+  li em b{color:var(--gold2);font-weight:700}
+  footer{position:absolute;left:41px;right:41px;bottom:34px;text-align:center}
+  footer .big{font-size:30px;font-weight:700}
+  footer .big b{color:var(--gold)}
+  footer .wish{font-family:'Great Vibes',cursive;color:var(--gold);font-size:46px;line-height:1.1}
+  .credit{position:absolute;left:44px;bottom:12px;font-family:Arial,sans-serif;font-size:12px;color:#7f97c9}
 </style>
 </head>
 <body>
 <div class="poster">
   <svg class="band" id="band" viewBox="0 0 122 2000" preserveAspectRatio="none"></svg>
-
   <div class="main">
-    <svg class="flower" viewBox="0 0 50 50" fill="none" stroke="#a9c8ff" stroke-width="2">
-      <circle cx="25" cy="25" r="4"/><ellipse cx="25" cy="12" rx="5" ry="9"/><ellipse cx="25" cy="38" rx="5" ry="9"/>
-      <ellipse cx="12" cy="25" rx="9" ry="5"/><ellipse cx="38" cy="25" rx="9" ry="5"/></svg>
-
     <header>
       <div class="kicker">VOUS ÊTES INVITÉS · BONNE ANNÉE 2027</div>
-      <h1>Déjeuner <span class="amp">du</span> Nouvel An</h1>
+      <h1>Déjeuner <span class="g">du</span> Nouvel An</h1>
       <div class="date">SAMEDI <b>02</b> JANVIER <b>2027</b></div>
-      <div class="hours">De 14 h à 20 h <span>· en famille et entre amis</span></div>
-      <h2>Plan d'accès</h2>
-      <p class="sub">Depuis Yopougon, le Plateau, Adjamé, Abobo ou Cocody — <b>tous les chemins mènent au Carrefour Drogba</b></p>
+      <div class="hours">De 14 h à 20 h</div>
     </header>
 
-    <div class="map">
-      <svg width="1125" height="600" viewBox="0 0 1125 600">
-        <defs>
-          <pattern id="streets" width="90" height="90" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
-            <path d="M0 45H90M45 0V90" stroke="#2a52a8" stroke-width="2"/>
-            <path d="M0 15H90M15 0V90M0 75H90M75 0V90" stroke="#22489a" stroke-width="1"/>
-          </pattern>
-          <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-          <filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".55"/></filter>
-        </defs>
-        <rect width="1125" height="600" fill="#173a86"/>
-        <rect width="1125" height="600" fill="url(#streets)" opacity=".8"/>
-        <!-- lagune -->
-        <path d="M0 470 C120 440 200 520 330 480 C430 450 470 540 600 520 C700 505 760 560 860 545 L860 600 L0 600Z" fill="#2f63c9" opacity=".75"/>
-        <path d="M0 500 C140 470 220 560 360 515 C470 482 520 575 640 560 C720 550 780 590 840 600 L0 600Z" fill="#3a73dc" opacity=".55"/>
-        <text x="190" y="560" fill="#cfe0ff" font-family="Playfair Display" font-style="italic" font-size="30" letter-spacing="3" opacity=".85">Lagune Ébrié</text>
+    <div class="ttl"><h2>Plan d'accès</h2><p>Depuis Yopougon, le Plateau, Adjamé, Abobo ou Cocody</p></div>
+    <div class="map"><svg viewBox="0 0 1125 500" width="1125" height="500">
+<image href="base_main.jpg" width="1125" height="500"/>
+<rect width="1125" height="500" fill="#0b1f4a" opacity=".18"/>
+<g fill="none" stroke="#a9c8ff" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"><polyline points="147.1,402.1 146.9,409.6 146.9,412.1 146.9,413.4 146.9,417.6 146.7,418.8 146.7,423.5 146.7,427.7 146.9,434.1 146.9,444.1 147.1,449.6 146.8,450.4 146.8,451.9 147.0,452.9 146.7,457.0 146.0,457.2 145.4,457.7 145.2,460.1 145.3,461.8 145.7,462.4 146.3,462.9 147.3,462.9 148.2,462.4 148.8,461.9 151.7,461.8 160.9,461.7 178.8,461.6 208.9,461.8 221.8,461.8 238.1,462.0 251.0,462.0 269.4,462.1 286.1,461.5 292.0,461.1 295.8,460.4 302.1,459.2 308.9,458.9 316.9,458.1 318.0,457.9 323.1,456.8 329.1,454.3 334.3,452.2 337.9,450.6 364.1,433.9 378.3,424.9 385.5,420.1 388.6,418.1 390.8,417.2 394.0,416.4 397.8,416.5 412.1,417.9 421.9,418.6 423.4,418.7 426.8,419.1 435.6,420.3 443.3,421.5 447.6,422.1 448.6,422.3 451.8,423.0 457.0,424.4 461.1,425.2 464.7,425.6 468.6,425.7 473.6,425.9 474.4,426.4 474.9,426.9 475.1,427.5 475.2,428.9 474.9,430.4 473.9,432.0 473.1,432.4 472.6,432.6 472.0,432.4 471.4,431.9 471.1,431.2 471.4,426.7 471.4,419.6 471.3,416.1 471.8,413.6 472.6,411.4 473.8,408.9 475.4,406.5 477.9,404.0 482.3,400.9 484.4,400.1 487.1,399.2 489.1,398.8 499.9,396.7 501.8,396.0 504.1,394.6 508.5,390.9 511.8,387.9 513.5,386.9 515.8,386.1 518.6,385.6 522.1,385.4 526.4,385.0 528.1,385.0 529.9,385.3 534.5,386.9 537.3,387.6 539.9,387.6 542.8,386.4 546.2,384.4 550.0,383.1 557.9,381.9 559.5,381.6 560.9,381.4 571.5,379.9 578.0,378.9 582.4,378.2 587.2,377.6 591.9,377.0 594.3,376.8 596.6,376.6 600.0,376.6 603.1,376.8 604.5,376.9 609.5,377.4 612.4,377.6 617.8,377.4 622.0,377.1 626.0,376.3 627.8,375.9 635.5,373.9 638.0,373.0 640.1,372.3 643.0,371.4 647.2,370.1 650.1,369.4 656.5,367.5 663.2,365.4 666.9,364.2 669.5,363.4 672.0,362.7 678.2,360.8 681.5,359.8 685.7,358.5 690.8,356.8 697.1,354.8 710.4,350.9 724.9,346.7 731.2,344.7 743.5,341.1 750.2,338.9 758.5,336.4 762.5,334.8 764.9,333.9 769.2,332.3 773.5,330.3 779.1,327.8 779.5,327.9 780.1,327.9 780.8,327.7 781.2,327.2 781.5,326.8 783.1,325.6 791.9,319.9 796.2,317.2 798.8,316.0 812.2,308.4 813.7,307.4 819.1,304.2 823.5,301.8 830.5,297.4 836.1,294.7 841.1,292.6 845.4,291.2 847.5,290.6 858.0,287.2 862.8,285.6 866.2,284.2 868.7,283.2 871.0,282.1 874.1,280.7 877.5,279.2 881.3,277.3 893.5,270.8 895.4,269.8 907.0,263.9 911.3,261.8 914.3,260.7 920.0,258.9 931.1,255.8 935.8,254.6 944.0,252.3 957.2,248.8 966.0,246.4 970.4,245.2 977.3,243.3 986.1,241.8 986.9,244.6 988.7,251.2 990.9,259.4 991.8,262.9 993.9,270.8 994.9,274.4 995.9,277.9 997.5,283.6 998.5,288.5 1002.0,301.3 1004.5,310.8 1007.5,321.3 1008.5,325.6 1009.0,327.9 1010.4,333.4 1012.9,341.5"/><polyline points="460.6,489.8 460.2,483.0 460.1,480.2 459.8,479.6 459.4,479.1 458.9,478.6 457.9,478.2 457.3,478.1 454.9,478.0 450.9,478.1 450.3,478.0 449.6,477.9 449.0,477.5 448.6,477.1 448.2,476.4 447.9,472.1 447.9,465.2 447.9,463.6 449.2,463.4 452.4,462.9 460.6,461.6 463.4,461.5 478.6,461.5 490.7,461.6 499.3,461.7 502.1,461.6 503.3,461.4 506.2,460.4 513.8,457.7 518.2,456.2 519.8,455.9 522.3,455.9 527.1,455.8 530.6,455.5 531.9,455.4 535.0,455.1 538.1,454.9 541.9,454.5 544.0,454.3 546.6,454.6 549.3,455.1 550.4,455.4 551.6,454.2 551.6,453.1 551.9,450.3 552.3,446.9 552.5,445.2 553.3,439.2 553.5,437.9 554.0,433.6 554.1,432.4 554.2,430.9 555.0,425.1 555.5,420.9 556.0,417.1 556.5,412.7 557.1,409.3 557.4,407.4 557.5,405.1 558.2,399.1 559.0,392.9 559.5,387.8 559.9,384.0 560.1,381.6 566.2,380.8 575.2,379.4 580.3,378.6 584.5,378.0 589.4,377.4 592.5,376.9 595.3,376.8 598.4,376.6 601.5,376.7 604.0,376.9 607.3,377.2 610.4,377.5 615.7,377.6 620.3,377.2 622.9,376.9 626.7,376.1 631.9,374.8 637.2,373.2 639.8,372.4 640.9,371.9 646.6,370.3 649.8,369.4 651.9,368.9 660.2,366.4 665.9,364.6 667.6,364.0 670.0,363.4 676.2,361.4 679.3,360.4 683.4,359.2 688.5,357.6 692.9,356.1 701.4,353.5 717.5,348.8 728.0,345.7 736.3,343.2 749.7,339.1 757.0,337.0 761.5,335.2 762.9,334.6 765.2,333.8 771.3,331.4 776.5,329.1 779.2,327.8 779.9,327.9 780.5,327.9 781.0,327.5 781.4,327.0 781.5,326.4 786.4,323.1 794.1,318.4 797.5,316.6 806.5,311.8 813.1,307.8 815.5,306.4 822.2,302.6 826.9,299.6 833.9,295.8 839.6,293.2 842.9,292.1 846.4,290.9 855.4,288.1 859.9,286.6 864.7,284.9 867.6,283.8 870.0,282.6 872.3,281.6 876.4,279.7 878.5,278.7 892.5,271.2 894.1,270.4 901.1,266.7 909.5,262.6 912.5,261.4 917.3,259.7 927.3,256.9 933.5,255.2 937.0,254.2 948.5,251.1 962.4,247.4 969.6,245.3 972.7,244.6 986.0,240.9 986.6,243.8 988.1,249.2 989.5,253.7 991.7,262.6 993.0,267.2 994.5,272.8 995.1,275.2 996.5,280.3 998.0,285.9 999.5,291.9 1002.9,304.6 1006.3,317.0 1008.4,325.3 1008.6,326.1 1009.2,328.6 1012.3,341.6 1013.4,341.4"/><polyline points="438.9,343.6 438.7,339.6 444.1,337.2 453.1,339.4 457.4,340.6 460.2,341.8 462.7,343.1 465.9,345.1 470.8,349.8 472.7,351.8 473.8,353.2 474.4,354.2 475.2,354.9 476.2,354.9 477.1,354.1 478.9,353.2 480.6,352.8 482.8,352.8 484.9,352.8 486.1,352.8 487.6,352.9 489.8,352.9 490.9,353.1 492.2,353.6 499.3,356.6 500.8,356.9 501.9,356.9 502.9,356.5 503.8,355.7 504.4,354.8 504.6,353.9 505.0,351.4 505.2,350.6 506.0,349.1 507.8,347.8 510.4,346.9 513.4,346.3 516.0,346.0 526.0,345.2 535.5,344.8 544.7,344.9 549.6,345.0 553.5,345.3 557.8,345.9 565.6,347.4 572.0,348.8 579.1,350.1 582.5,350.4 587.6,350.7 595.3,349.8 609.8,348.4 616.7,347.9 624.2,346.9 628.8,346.6 631.0,346.5 632.5,346.5 633.9,346.6 637.6,346.7 644.5,346.8 650.8,347.0 654.7,347.1 658.1,347.1 659.6,347.4 660.9,347.6 662.0,347.9 663.0,348.3 664.2,348.9 665.1,349.6 666.3,350.6 667.3,351.6 668.0,352.6 668.7,353.7 669.3,354.9 669.6,355.9 670.0,356.9 670.1,358.0 670.3,358.9 670.4,360.1 670.5,361.9 670.6,363.6 670.5,365.5 670.5,367.8 670.5,368.5 670.1,369.3 669.7,369.9 669.0,370.4 668.4,370.8 667.5,370.8 666.5,370.6 665.8,370.0 665.4,369.4 665.1,368.4 665.2,367.4 665.5,366.6 666.0,365.6 666.6,365.1 667.5,364.4 669.5,363.4 672.0,362.7 678.2,360.8 681.5,359.8 685.7,358.5 690.8,356.8 697.1,354.8 710.4,350.9 724.9,346.7 731.2,344.7 743.5,341.1 750.2,338.9 758.5,336.4 762.5,334.8 764.9,333.9 769.2,332.3 773.5,330.3 779.1,327.8 779.5,327.9 780.1,327.9 780.8,327.7 781.2,327.2 781.5,326.8 783.1,325.6 791.9,319.9 796.2,317.2 798.8,316.0 812.2,308.4 813.7,307.4 819.1,304.2 823.5,301.8 830.5,297.4 836.1,294.7 841.1,292.6 845.4,291.2 847.5,290.6 858.0,287.2 862.8,285.6 866.2,284.2 868.7,283.2 871.0,282.1 874.1,280.7 877.5,279.2 881.3,277.3 893.5,270.8 895.4,269.8 907.0,263.9 911.3,261.8 914.3,260.7 920.0,258.9 931.1,255.8 935.8,254.6 944.0,252.3 957.2,248.8 966.0,246.4 970.4,245.2 977.3,243.3 986.1,241.8 986.9,244.6 988.7,251.2 990.9,259.4 991.8,262.9 993.9,270.8 994.9,274.4 995.9,277.9 997.5,283.6 998.5,288.5 1002.0,301.3 1004.5,310.8 1007.5,321.3 1008.5,325.6 1009.0,327.9 1010.4,333.4 1012.9,341.5"/><polyline points="486.6,12.5 494.1,13.2 500.8,13.9 504.8,15.9 508.8,19.4 509.2,21.2 516.1,21.4 516.3,17.1 520.1,17.2 524.2,17.2 529.6,17.4 533.2,17.4 542.0,17.6 545.7,17.6 549.5,17.7 553.2,17.8 555.4,17.8 559.0,17.9 565.9,17.9 570.3,17.9 572.6,17.1 576.0,16.0 579.5,14.8 586.5,12.4 593.5,10.1 598.8,8.3 603.8,6.7 605.8,11.4 607.5,16.6 608.8,19.3 609.5,20.4 610.9,22.0 619.5,32.0 627.0,40.6 628.6,42.5 629.5,43.8 630.1,44.2 631.0,43.4 632.5,41.9 635.2,39.6 639.9,36.5 649.8,29.7 651.1,28.8 658.0,24.1 660.2,22.6 666.4,18.5 674.5,13.0 681.5,8.2 686.4,4.9 692.0,1.1 700.6,-4.7 706.5,-8.6 710.1,-11.1 715.0,-14.4 722.4,-19.4 735.0,-27.9 743.9,-33.8 746.8,-35.5 750.5,-36.7 756.1,-37.4 759.4,-37.1 763.5,-36.0 767.5,-34.8 770.4,-32.9 773.2,-29.4 781.5,-17.8 792.6,-1.9 798.5,6.2 801.6,11.3 801.5,13.2 800.2,15.4 796.5,18.8 786.4,26.8 778.0,33.6 774.1,36.9 772.9,38.1 768.5,42.0 764.8,45.6 760.9,50.9 757.9,56.8 755.1,66.7 754.8,74.3 755.8,80.4 758.1,86.5 761.5,91.8 766.7,98.7 769.0,102.7 770.4,107.3 772.1,115.7 774.6,127.2 776.8,134.2 780.6,142.6 785.9,150.8 792.8,158.8 800.0,165.2 805.0,168.9 818.7,177.1 823.8,180.3 828.6,184.5 833.0,189.0 838.1,196.1 843.5,204.2 847.6,211.2 853.7,221.7 866.6,244.2 870.2,250.6 872.9,257.0 874.9,263.6 876.2,268.4 876.5,271.9 876.2,276.8 876.0,282.6 875.6,287.4 874.9,289.6 873.7,290.4 872.5,289.9 872.1,289.1 871.7,285.3 871.6,283.2 872.0,282.5 873.6,281.3 877.5,279.2 881.3,277.3 893.5,270.8 895.4,269.8 907.0,263.9 911.3,261.8 914.3,260.7 920.0,258.9 931.1,255.8 935.8,254.6 944.0,252.3 957.2,248.8 966.0,246.4 970.4,245.2 977.3,243.3 986.1,241.8 986.9,244.6 988.7,251.2 990.9,259.4 991.8,262.9 993.9,270.8 994.9,274.4 995.9,277.9 997.5,283.6 998.5,288.5 1002.0,301.3 1004.5,310.8 1007.5,321.3 1008.5,325.6 1009.0,327.9 1010.4,333.4 1012.9,341.5"/><polyline points="604.0,384.8 604.7,381.2 604.2,379.0 604.0,377.9 604.5,376.9 609.5,377.4 612.4,377.6 617.8,377.4 622.0,377.1 626.0,376.3 627.8,375.9 635.5,373.9 638.0,373.0 640.1,372.3 643.0,371.4 647.2,370.1 650.1,369.4 656.5,367.5 663.2,365.4 666.9,364.2 669.5,363.4 672.0,362.7 678.2,360.8 681.5,359.8 685.7,358.5 690.8,356.8 697.1,354.8 710.4,350.9 724.9,346.7 731.2,344.7 743.5,341.1 750.2,338.9 758.5,336.4 762.5,334.8 764.9,333.9 769.2,332.3 773.5,330.3 779.1,327.8 779.5,327.9 780.1,327.9 780.8,327.7 781.2,327.2 781.5,326.8 783.1,325.6 791.9,319.9 796.2,317.2 798.8,316.0 812.2,308.4 813.7,307.4 819.1,304.2 823.5,301.8 830.5,297.4 836.1,294.7 841.1,292.6 845.4,291.2 847.5,290.6 858.0,287.2 862.8,285.6 866.2,284.2 868.7,283.2 871.0,282.1 874.1,280.7 877.5,279.2 881.3,277.3 893.5,270.8 895.4,269.8 907.0,263.9 911.3,261.8 914.3,260.7 920.0,258.9 931.1,255.8 935.8,254.6 944.0,252.3 957.2,248.8 966.0,246.4 970.4,245.2 977.3,243.3 986.1,241.8 986.9,244.6 988.7,251.2 990.9,259.4 991.8,262.9 993.9,270.8 994.9,274.4 995.9,277.9 997.5,283.6 998.5,288.5 1002.0,301.3 1004.5,310.8 1007.5,321.3 1008.5,325.6 1009.0,327.9 1010.4,333.4 1012.9,341.5"/></g>
+<polyline points="812.2,308.4 813.7,307.4 819.1,304.2 823.5,301.8 830.5,297.4 836.1,294.7 841.1,292.6 845.4,291.2 847.5,290.6 858.0,287.2 862.8,285.6 866.2,284.2 868.7,283.2 871.0,282.1 874.1,280.7 877.5,279.2 881.3,277.3 893.5,270.8 895.4,269.8 907.0,263.9 911.3,261.8 914.3,260.7 920.0,258.9 931.1,255.8 935.8,254.6 944.0,252.3 957.2,248.8 966.0,246.4 970.4,245.2 977.3,243.3 986.1,241.8 986.9,244.6 988.7,251.2 990.9,259.4 991.8,262.9 993.9,270.8 994.9,274.4 995.9,277.9 997.5,283.6 998.5,288.5 1002.0,301.3 1004.5,310.8 1007.5,321.3 1008.5,325.6 1009.0,327.9 1010.4,333.4 1012.9,341.5 1013.4,341.3" fill="none" stroke="#071533" stroke-width="13" stroke-linecap="round" opacity=".6"/>
+<polyline points="812.2,308.4 813.7,307.4 819.1,304.2 823.5,301.8 830.5,297.4 836.1,294.7 841.1,292.6 845.4,291.2 847.5,290.6 858.0,287.2 862.8,285.6 866.2,284.2 868.7,283.2 871.0,282.1 874.1,280.7 877.5,279.2 881.3,277.3 893.5,270.8 895.4,269.8 907.0,263.9 911.3,261.8 914.3,260.7 920.0,258.9 931.1,255.8 935.8,254.6 944.0,252.3 957.2,248.8 966.0,246.4 970.4,245.2 977.3,243.3 986.1,241.8 986.9,244.6 988.7,251.2 990.9,259.4 991.8,262.9 993.9,270.8 994.9,274.4 995.9,277.9 997.5,283.6 998.5,288.5 1002.0,301.3 1004.5,310.8 1007.5,321.3 1008.5,325.6 1009.0,327.9 1010.4,333.4 1012.9,341.5 1013.4,341.3" fill="none" stroke="#e6bf5c" stroke-width="7" stroke-linecap="round"/>
+<rect x="772.6" y="225.6" width="281.2" height="140.0" rx="10" fill="none" stroke="#f3d98c" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="913.2" y="215.6" text-anchor="middle" class="zoom">zoom ci-dessous ↓</text>
+<circle cx="148.9" cy="402.15" r="9" fill="#a9c8ff" stroke="#071533" stroke-width="3"/><text x="148.9" y="380.15" text-anchor="middle" class="com">YOPOUGON<tspan class="km" dx="8">20,7 km</tspan></text><circle cx="460.55" cy="489.9" r="9" fill="#a9c8ff" stroke="#071533" stroke-width="3"/><text x="478.55" y="495.9" text-anchor="start" class="com">PLATEAU<tspan class="km" dx="8">14,7 km</tspan></text><circle cx="440.15" cy="343.6" r="9" fill="#a9c8ff" stroke="#071533" stroke-width="3"/><text x="440.15" y="321.6" text-anchor="middle" class="com">ADJAMÉ<tspan class="km" dx="8">13,8 km</tspan></text><circle cx="486.75" cy="10.1" r="9" fill="#a9c8ff" stroke="#071533" stroke-width="3"/><text x="502.75" y="34.1" text-anchor="start" class="com">ABOBO<tspan class="km" dx="8">18,4 km</tspan></text><circle cx="603.3" cy="384.55" r="9" fill="#a9c8ff" stroke="#071533" stroke-width="3"/><text x="603.3" y="414.55" text-anchor="middle" class="com">COCODY<tspan class="km" dx="8">9,9 km</tspan></text>
+<circle cx="1013.4" cy="341.3" r="15" fill="#fff" stroke="#e6bf5c" stroke-width="4"/><text x="1013.4" y="347.3" text-anchor="middle" font-size="16" fill="#173a86">♥</text>
+<text x="1015.4" y="383.3" text-anchor="middle" class="dest">Carrefour Drogba</text>
+<text x="770" y="486" class="water">Lagune Ébrié</text>
+<g transform="translate(18,18)"><rect width="300" height="70" rx="12" fill="#071533" opacity=".88"/>
+<line x1="18" y1="24" x2="62" y2="24" stroke="#a9c8ff" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/><text x="76" y="30" class="lg">Depuis votre commune</text>
+<line x1="18" y1="50" x2="62" y2="50" stroke="#e6bf5c" stroke-width="7" stroke-linecap="round"/><text x="76" y="56" class="lg">Bd Mitterrand → Abatta</text></g>
+</svg></div>
 
-        <!-- trajets depuis les communes (pointillés) -->
-        <g fill="none" stroke="#a9c8ff" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" opacity=".95">
-          <path d="M95 255 C200 230 300 250 395 300"/>
-          <path d="M205 120 C280 170 330 240 395 300"/>
-          <path d="M215 395 C290 395 340 350 395 300"/>
-          <path d="M370 85 C390 160 390 230 395 300"/>
-          <path d="M120 360 C220 330 300 300 395 300"/>
-        </g>
-        <!-- communes -->
-        <g font-family="Playfair Display SC" font-weight="700" font-size="21" letter-spacing="2" fill="#dfe8ff" filter="url(#sh)">
-          <g><circle cx="95" cy="255" r="8" fill="#a9c8ff"/><text x="40" y="236">YOPOUGON</text></g>
-          <g><circle cx="205" cy="120" r="8" fill="#a9c8ff"/><text x="150" y="100">ADJAMÉ</text></g>
-          <g><circle cx="370" cy="85" r="8" fill="#a9c8ff"/><text x="335" y="64">ABOBO</text></g>
-          <g><circle cx="215" cy="395" r="8" fill="#a9c8ff"/><text x="170" y="432">PLATEAU</text></g>
-          <g><circle cx="120" cy="360" r="8" fill="#a9c8ff"/></g>
-        </g>
-        <!-- Cocody en entrée -->
-        <g font-family="Playfair Display SC" font-weight="700" font-size="21" letter-spacing="2" fill="#dfe8ff" filter="url(#sh)">
-          <text x="55" y="390">COCODY</text>
-        </g>
+    <div class="label">L'ARRIVÉE · BOULEVARD MITTERRAND → ABATTA</div>
+    <div class="map"><svg viewBox="0 0 1125 560" width="1125" height="560">
+<image href="base_inset.jpg" width="1125" height="560"/>
+<rect width="1125" height="560" fill="#0b1f4a" opacity=".22"/>
+<polyline points="483.5,180.5 483.6,180.4 484.8,182.8 491.4,194.8 499.6,209.9 506.6,222.8 515.1,238.3 523.5,254.8 537.5,280.2 538.9,282.9 541.5,288.4 544.0,294.3 544.5,296.1 545.0,297.6 545.1,299.1 545.1,300.1 542.0,328.1 538.2,360.4 533.4,398.6 526.3,402.9 519.8,406.4 513.6,409.0 503.9,412.1 504.1,414.0 512.9,411.4 521.0,408.1 527.1,405.0 534.1,401.0 534.3,400.9 539.0,397.4 542.2,394.9 555.0,383.4 558.4,380.3 560.1,378.6 566.6,372.9 573.0,367.4 585.1,357.4 604.5,341.4 622.5,327.3 643.4,310.4 662.9,294.6 671.6,287.5 677.3,283.1 679.5,281.8 682.8,280.6 697.5,277.9 717.4,274.5 725.8,272.9 731.7,271.8 748.5,268.8 755.5,268.6 760.1,268.6 765.2,269.2 770.7,270.8 776.5,273.1 781.2,276.0 786.4,279.9 797.2,289.5 799.9,291.9 802.6,294.1 810.2,300.7 828.6,317.2 849.4,336.1 867.5,352.4 895.5,378.1 905.2,386.9 911.4,392.7 916.2,396.5 919.6,398.1 922.5,399.4 928.1,401.0 932.5,401.9 938.4,402.2 942.0,402.1 942.4,402.1 944.1,402.1 945.9,409.1 946.6,411.9 951.1,431.3 958.9,463.9 961.2,463.4 963.4,463.1" fill="none" stroke="#071533" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+<polyline points="483.5,180.5 483.6,180.4 484.8,182.8 491.4,194.8 499.6,209.9 506.6,222.8 515.1,238.3 523.5,254.8 537.5,280.2 538.9,282.9 541.5,288.4 544.0,294.3 544.5,296.1 545.0,297.6 545.1,299.1 545.1,300.1 542.0,328.1 538.2,360.4 533.4,398.6 526.3,402.9 519.8,406.4 513.6,409.0 503.9,412.1 504.1,414.0 512.9,411.4 521.0,408.1 527.1,405.0 534.1,401.0 534.3,400.9 539.0,397.4 542.2,394.9 555.0,383.4 558.4,380.3 560.1,378.6 566.6,372.9 573.0,367.4 585.1,357.4 604.5,341.4 622.5,327.3 643.4,310.4 662.9,294.6 671.6,287.5 677.3,283.1 679.5,281.8 682.8,280.6 697.5,277.9 717.4,274.5 725.8,272.9 731.7,271.8 748.5,268.8 755.5,268.6 760.1,268.6 765.2,269.2 770.7,270.8 776.5,273.1 781.2,276.0 786.4,279.9 797.2,289.5 799.9,291.9 802.6,294.1 810.2,300.7 828.6,317.2 849.4,336.1 867.5,352.4 895.5,378.1 905.2,386.9 911.4,392.7 916.2,396.5 919.6,398.1 922.5,399.4 928.1,401.0 932.5,401.9 938.4,402.2 942.0,402.1 942.4,402.1 944.1,402.1 945.9,409.1 946.6,411.9 951.1,431.3 958.9,463.9 961.2,463.4 963.4,463.1" fill="none" stroke="#a9c8ff" stroke-width="7" stroke-dasharray="12 9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="-30.9,432.9 -29.5,432.4 -13.2,426.8 -5.0,422.9 3.7,418.8 15.9,414.1 26.4,408.5 26.8,408.6 27.9,409.1 29.1,409.2 30.4,409.1 31.5,408.9 32.9,408.3 33.8,407.6 34.7,406.4 35.2,405.5 35.6,404.4 35.9,403.2 42.2,399.6 55.1,389.8 77.1,376.9 86.3,371.2 94.7,366.4 99.5,364.1 104.8,361.4 135.7,344.4 158.5,330.8 162.2,328.4 164.4,327.1 171.8,323.0 186.3,314.4 198.6,307.8 203.5,304.6 217.4,295.9 231.8,287.1 245.1,280.4 254.1,276.3 268.1,270.4 274.4,268.1 281.4,265.6 291.4,262.4 295.1,261.3 299.4,259.8 331.1,249.8 341.6,246.4 349.2,243.8 360.9,239.7 368.6,236.8 374.8,234.4 380.2,232.3 384.5,230.2 389.9,227.9 393.8,226.1 398.9,223.8 406.4,220.3 415.3,216.3 419.4,214.3 423.6,212.3 434.9,206.7 480.0,182.3 483.6,180.4 486.4,179.0 491.4,176.4 514.4,164.2 537.5,152.8 548.0,147.8 554.9,144.7 559.5,142.8 566.9,140.2 578.9,136.2 589.5,133.2 619.0,124.8 634.5,120.5 643.6,118.0 653.0,115.7 657.8,114.4 685.5,106.8 703.6,101.8 738.5,92.8 759.1,87.1 773.6,83.0 788.4,79.0 791.0,78.3 800.6,75.8 819.0,70.8 853.5,61.3 854.4,65.0 856.4,72.5 857.4,75.7 862.4,94.3 864.5,102.2 867.6,112.3 873.5,134.9 876.5,147.6 877.0,149.2 881.5,166.3 885.2,180.7 887.5,188.7 889.3,195.2 890.1,198.2 893.1,209.2 895.5,218.6 899.5,232.2 901.5,241.2 903.9,251.5 907.6,265.2 917.9,302.8 921.1,316.0 927.9,340.6 935.0,365.6 939.7,382.6 943.4,398.7 943.7,400.1 944.1,402.1 945.9,409.1 946.6,411.9 951.1,431.3 958.9,463.9 961.2,463.4 963.4,463.1" fill="none" stroke="#071533" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<polyline points="-30.9,432.9 -29.5,432.4 -13.2,426.8 -5.0,422.9 3.7,418.8 15.9,414.1 26.4,408.5 26.8,408.6 27.9,409.1 29.1,409.2 30.4,409.1 31.5,408.9 32.9,408.3 33.8,407.6 34.7,406.4 35.2,405.5 35.6,404.4 35.9,403.2 42.2,399.6 55.1,389.8 77.1,376.9 86.3,371.2 94.7,366.4 99.5,364.1 104.8,361.4 135.7,344.4 158.5,330.8 162.2,328.4 164.4,327.1 171.8,323.0 186.3,314.4 198.6,307.8 203.5,304.6 217.4,295.9 231.8,287.1 245.1,280.4 254.1,276.3 268.1,270.4 274.4,268.1 281.4,265.6 291.4,262.4 295.1,261.3 299.4,259.8 331.1,249.8 341.6,246.4 349.2,243.8 360.9,239.7 368.6,236.8 374.8,234.4 380.2,232.3 384.5,230.2 389.9,227.9 393.8,226.1 398.9,223.8 406.4,220.3 415.3,216.3 419.4,214.3 423.6,212.3 434.9,206.7 480.0,182.3 483.6,180.4 486.4,179.0 491.4,176.4 514.4,164.2 537.5,152.8 548.0,147.8 554.9,144.7 559.5,142.8 566.9,140.2 578.9,136.2 589.5,133.2 619.0,124.8 634.5,120.5 643.6,118.0 653.0,115.7 657.8,114.4 685.5,106.8 703.6,101.8 738.5,92.8 759.1,87.1 773.6,83.0 788.4,79.0 791.0,78.3 800.6,75.8 819.0,70.8 853.5,61.3 854.4,65.0 856.4,72.5 857.4,75.7 862.4,94.3 864.5,102.2 867.6,112.3 873.5,134.9 876.5,147.6 877.0,149.2 881.5,166.3 885.2,180.7 887.5,188.7 889.3,195.2 890.1,198.2 893.1,209.2 895.5,218.6 899.5,232.2 901.5,241.2 903.9,251.5 907.6,265.2 917.9,302.8 921.1,316.0 927.9,340.6 935.0,365.6 939.7,382.6 943.4,398.7 943.7,400.1 944.1,402.1 945.9,409.1 946.6,411.9 951.1,431.3 958.9,463.9 961.2,463.4 963.4,463.1" fill="none" stroke="#e6bf5c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="-30.9,432.9 -29.5,432.4 -13.2,426.8 -5.0,422.9 3.7,418.8 15.9,414.1 26.4,408.5 26.8,408.6 27.9,409.1 29.1,409.2 30.4,409.1 31.5,408.9 32.9,408.3 33.8,407.6 34.7,406.4 35.2,405.5 35.6,404.4 35.9,403.2 42.2,399.6 55.1,389.8 77.1,376.9 86.3,371.2 94.7,366.4 99.5,364.1 104.8,361.4 135.7,344.4 158.5,330.8 162.2,328.4 164.4,327.1 171.8,323.0 186.3,314.4 198.6,307.8 203.5,304.6 217.4,295.9 231.8,287.1 245.1,280.4 254.1,276.3 268.1,270.4 274.4,268.1 281.4,265.6 291.4,262.4 295.1,261.3 299.4,259.8 331.1,249.8 341.6,246.4 349.2,243.8 360.9,239.7 368.6,236.8 374.8,234.4 380.2,232.3 384.5,230.2 389.9,227.9 393.8,226.1 398.9,223.8 406.4,220.3 415.3,216.3 419.4,214.3 423.6,212.3 434.9,206.7 480.0,182.3 483.6,180.4 486.4,179.0 491.4,176.4 514.4,164.2 537.5,152.8 548.0,147.8 554.9,144.7 559.5,142.8 566.9,140.2 578.9,136.2 589.5,133.2 619.0,124.8 634.5,120.5 643.6,118.0 653.0,115.7 657.8,114.4 685.5,106.8 703.6,101.8 738.5,92.8 759.1,87.1 773.6,83.0 788.4,79.0 791.0,78.3 800.6,75.8 819.0,70.8 853.5,61.3 854.4,65.0 856.4,72.5 857.4,75.7 862.4,94.3 864.5,102.2 867.6,112.3 873.5,134.9 876.5,147.6 877.0,149.2 881.5,166.3 885.2,180.7 887.5,188.7 889.3,195.2 890.1,198.2 893.1,209.2 895.5,218.6 899.5,232.2 901.5,241.2 903.9,251.5 907.6,265.2 917.9,302.8 921.1,316.0 927.9,340.6 935.0,365.6 939.7,382.6 943.4,398.7 943.7,400.1 944.1,402.1 945.9,409.1 946.6,411.9 951.1,431.3 958.9,463.9 961.2,463.4 963.4,463.1" fill="none" stroke="#fff6d6" stroke-width="2.5" stroke-dasharray="3 12" stroke-linecap="round"/>
+<text x="20" y="468" class="arr">← Yopougon, Plateau,</text><text x="20" y="494" class="arr">Adjamé, Cocody</text>
+<text x="410.25" y="40" class="arr" text-anchor="end">Abobo (par la Y4) ↓</text>
+<line x1="418.25" y1="50" x2="418.25" y2="200.95" stroke="#a9c8ff" stroke-width="5" stroke-dasharray="1 9" stroke-linecap="round"/>
+<circle cx="418.25" cy="214.95" r="8" fill="#a9c8ff" stroke="#071533" stroke-width="3"/><circle cx="483.5" cy="180.55" r="14" fill="#a9c8ff" stroke="#071533" stroke-width="3"/><text x="483.5" y="186.55" text-anchor="middle" class="na">A</text>
+<text x="412.25" y="258.95" text-anchor="middle" class="sm">Rond-point de</text><text x="412.25" y="280.95" text-anchor="middle" class="sm">l'ancien camp d'Akouédo</text>
+<text x="504.54999999999995" y="445.7" text-anchor="middle" class="var">Voie de l'ancien camp militaire d'Akouédo</text>
+<text x="504.54999999999995" y="469.7" text-anchor="middle" class="vars">puis ancienne route de Bingerville jusqu'à AB Center</text>
+<circle cx="160.45" cy="324.0" r="21" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="160.45" y="331.0" text-anchor="middle" class="n">1</text><text x="164.45" y="264.0" text-anchor="middle" class="lb">Rond-point</text><text x="164.45" y="290.0" text-anchor="middle" class="lb">de la Palmeraie</text>
+<circle cx="637.05" cy="118.5" r="21" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="637.05" y="125.5" text-anchor="middle" class="n">2</text><text x="637.05" y="84.5" text-anchor="middle" class="lb">Carrefour Faya</text>
+<circle cx="853.55" cy="61.15" r="21" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="853.55" y="68.15" text-anchor="middle" class="n">3</text><text x="885.55" y="57.15" class="lb">Carrefour</text><text x="885.55" y="83.15" class="lb">Nouveau Goudron</text>
+<text x="893.55" y="127.15" class="turn">à droite → route d'Abatta</text>
+<circle cx="953.95" cy="404.05" r="21" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="953.95" y="411.05" text-anchor="middle" class="n">4</text><text x="921.95" y="408.05" text-anchor="end" class="lb">Carrefour AB Center</text>
+<circle cx="963.3" cy="462.55" r="48" fill="url(#glow)"/>
+<circle cx="963.3" cy="462.55" r="24" fill="#fff" stroke="#e6bf5c" stroke-width="5"/><text x="963.3" y="471.55" text-anchor="middle" font-size="24" fill="#173a86">♥</text>
+<text x="999.3" y="458.55" class="dest2">Carrefour</text><text x="999.3" y="486.55" class="dest2">Drogba</text>
+<text x="927.3" y="512.55" text-anchor="end" class="addr">Rue 3939, 197 · rue Youa Hélène</text>
+<g transform="translate(1078,46)"><circle r="26" fill="#071533" stroke="#e6bf5c" stroke-width="2" opacity=".9"/><path d="M0 -16 L7 9 L0 4 L-7 9Z" fill="#e6bf5c"/></g>
+<defs><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+</svg></div>
 
-        <!-- itinéraire final (or) -->
-        <path id="route" d="M395 300 C470 300 500 225 575 215 C650 205 680 290 745 300 C820 312 845 215 905 205 C960 196 975 300 985 360 C992 400 1010 425 1040 440"
-              fill="none" stroke="#071533" stroke-width="20" stroke-linecap="round" opacity=".6"/>
-        <path d="M395 300 C470 300 500 225 575 215 C650 205 680 290 745 300 C820 312 845 215 905 205 C960 196 975 300 985 360 C992 400 1010 425 1040 440"
-              fill="none" stroke="#e6bf5c" stroke-width="12" stroke-linecap="round"/>
-        <path d="M395 300 C470 300 500 225 575 215 C650 205 680 290 745 300 C820 312 845 215 905 205 C960 196 975 300 985 360 C992 400 1010 425 1040 440"
-              fill="none" stroke="#fff6d6" stroke-width="2.5" stroke-dasharray="3 12" stroke-linecap="round"/>
-
-        <!-- repères -->
-        <g font-family="Playfair Display" font-weight="800" font-size="20" text-anchor="middle">
-          <g><circle cx="395" cy="300" r="22" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="395" y="307" fill="#071533">1</text></g>
-          <g><circle cx="575" cy="215" r="22" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="575" y="222" fill="#071533">2</text></g>
-          <g><circle cx="745" cy="300" r="22" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="745" y="307" fill="#071533">3</text></g>
-          <g><circle cx="905" cy="205" r="22" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="905" y="212" fill="#071533">4</text></g>
-          <g><circle cx="983" cy="335" r="22" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="983" y="342" fill="#071533">5</text></g>
-        </g>
-        <g font-family="Playfair Display" font-weight="700" font-size="22" fill="#fff" filter="url(#sh)">
-          <text x="345" y="355">Carrefour Faya</text>
-          <text x="490" y="175">Carrefour Nouveau Goudron</text>
-          <text x="660" y="352">Carrefour AB Center</text>
-          <text x="790" y="165">Rond-point de la Palmeraie</text>
-          <text x="755" y="410" font-size="20">Voie de l'ancien camp</text>
-          <text x="755" y="436" font-size="20">militaire d'Akouédo</text>
-        </g>
-        <!-- arrivée -->
-        <circle cx="1045" cy="455" r="70" fill="url(#glow)"/>
-        <circle cx="1045" cy="455" r="42" fill="none" stroke="#e6bf5c" stroke-width="2.5"/>
-        <circle cx="1045" cy="455" r="28" fill="#fff" stroke="#e6bf5c" stroke-width="5"/>
-        <text x="1045" y="465" text-anchor="middle" font-size="26" fill="#173a86">♥</text>
-        <g font-family="Playfair Display" font-weight="800" fill="#fff" filter="url(#sh)" text-anchor="end">
-          <text x="1100" y="540" font-size="26">Carrefour Drogba</text>
-          <text x="1100" y="566" font-size="19" font-weight="400" font-style="italic" fill="#f3d98c">Rue 3939, 197 · rue Youa Hélène</text>
-        </g>
-
-        <!-- légende -->
-        <g transform="translate(420,505)">
-          <rect width="300" height="78" rx="14" fill="#0b1f4a" opacity=".92"/>
-          <line x1="20" y1="27" x2="70" y2="27" stroke="#e6bf5c" stroke-width="9" stroke-linecap="round"/>
-          <text x="84" y="34" font-family="Playfair Display" font-weight="700" font-size="18" fill="#fff">Les repères à suivre</text>
-          <line x1="20" y1="55" x2="70" y2="55" stroke="#a9c8ff" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
-          <text x="84" y="61" font-family="Playfair Display" font-style="italic" font-size="17" fill="#dfe8ff">Depuis votre commune</text>
-        </g>
-      </svg>
-    </div>
-
-    <div class="cols">
-      <div>
-        <div class="label">LES REPÈRES</div>
-        <ol>
-          <li><span class="num">1</span><div><strong>Carrefour Faya</strong><em>Point de ralliement, d'où que vous veniez</em></div></li>
-          <li><span class="num">2</span><div><strong>Carrefour Nouveau Goudron</strong><em>Continuer vers le carrefour d'AB Center</em></div></li>
-          <li><span class="num">3</span><div><strong>Carrefour d'AB Center</strong><em>Continuer vers le rond-point de la Palmeraie</em></div></li>
-          <li><span class="num">4</span><div><strong>Rond-point de la Palmeraie</strong><em>Prendre la voie de l'ancien camp militaire d'Akouédo</em></div></li>
-          <li><span class="num">5</span><div><strong>Voie de l'ancien camp militaire d'Akouédo</strong><em>La suivre jusqu'au Carrefour Drogba</em></div></li>
-          <li><span class="num home">♥</span><div><strong>Carrefour Drogba — on y est !</strong><em>Rue 3939, 197 (rue Youa Hélène)</em></div></li>
-        </ol>
-      </div>
-      <div>
-        <div class="label">EN PRATIQUE</div>
-        <div class="card">
-          <div class="row"><div class="ico">◷</div><div><div class="t">QUAND</div><div class="v">Samedi 02 janvier 2027<small>de 14 h à 20 h</small></div></div></div>
-          <div class="row"><div class="ico">⌖</div><div><div class="t">OÙ</div><div class="v">Rue 3939, 197<small>rue Youa Hélène · Carrefour Drogba</small></div></div></div>
-          <div class="row" style="margin-bottom:0"><div class="ico">✦</div><div><div class="t">AU MENU</div><div class="v">Déjeuner du Nouvel An<small>convivialité, partage et bonne humeur</small></div></div></div>
-        </div>
-        <p class="note"><b>À retenir :</b> que vous veniez de Yopougon, du Plateau, d'Adjamé, d'Abobo ou de Cocody, rejoignez le <b>Carrefour Faya</b>, puis suivez les repères jusqu'au <b>Carrefour Drogba</b>.</p>
-      </div>
-    </div>
+    <div class="label">LES REPÈRES, DANS L'ORDRE</div>
+    <ol>
+      <li><span class="num">1</span><div><strong>Rond-point de la Palmeraie</strong><em>Bd Mitterrand, direction Bingerville : tout droit</em></div></li>
+      <li><span class="num">4</span><div><strong>Carrefour AB Center</strong><em>Continuer tout droit sur la route d'Abatta</em></div></li>
+      <li><span class="num">2</span><div><strong>Carrefour Faya</strong><em>Toujours tout droit sur le boulevard</em></div></li>
+      <li><span class="num h">♥</span><div><strong>Carrefour Drogba</strong><em><b>Vous y êtes :</b> rue 3939, 197 (rue Youa Hélène)</em></div></li>
+      <li><span class="num">3</span><div><strong>Carrefour Nouveau Goudron</strong><em><b>Tourner à droite</b> : route d'Abatta</em></div></li>
+      <li><span class="num a">A</span><div><strong>Autre chemin : voie de l'ancien camp</strong><em>Juste après le rond-point de l'ancien camp d'Akouédo, tourner à droite et longer l'ancien camp militaire puis l'ancienne route de Bingerville jusqu'à AB Center (4). <b>Abobo</b> arrive ici par la Y4.</em></div></li>
+    </ol>
 
     <footer>
-      <div class="big">Déjeuner du Nouvel An · Samedi 02 janvier 2027</div>
-      <div class="addr">Rue 3939, 197 (rue Youa Hélène) · Carrefour Drogba · de 14 h à 20 h</div>
+      <div class="big">Samedi <b>02 janvier 2027</b> · de 14 h à 20 h · Carrefour Drogba</div>
       <div class="wish">Bonne et heureuse année 2027 !</div>
     </footer>
-    <div class="credit">Schéma indicatif, non à l'échelle</div>
+    <div class="credit">Fond de carte © les contributeurs OpenStreetMap · itinéraires OSRM · distances indicatives</div>
   </div>
 </div>
 <script>
-  // bande décorative (motif en zigzag, bleus et or)
   const s=document.getElementById('band'),N='http://www.w3.org/2000/svg',c=['#0b1f4a','#1b3f8f','#3a73dc','#a9c8ff','#e6bf5c'];
-  const sz=10,cols=12,rows=200;
-  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-    const p=(y%24<12?y%24:24-y%24); const d=Math.abs(x-p);
-    const col=d===0?4:d===1?3:d===2?2:d<5?1:(x+y)%2?1:0;
-    const r=document.createElementNS(N,'rect');r.setAttribute('x',x*sz+1);r.setAttribute('y',y*sz+1);
-    r.setAttribute('width',sz-2);r.setAttribute('height',sz-2);r.setAttribute('fill',c[col]);s.appendChild(r);
-  }
+  for(let y=0;y<200;y++)for(let x=0;x<12;x++){const p=(y%24<12?y%24:24-y%24),d=Math.abs(x-p);
+    const col=d===0?4:d===1?3:d===2?2:d<5?1:(x+y)%2?1:0;const r=document.createElementNS(N,'rect');
+    r.setAttribute('x',x*10+1);r.setAttribute('y',y*10+1);r.setAttribute('width',8);r.setAttribute('height',8);r.setAttribute('fill',c[col]);s.appendChild(r);}
 </script>
 </body>
 </html>
