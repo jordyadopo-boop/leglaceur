@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1333">
+<title>Déjeuner du Nouvel An — 02 janvier 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,500&family=Playfair+Display+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1f4a; --bg2:#102a63; --panel:#1b3f8f; --deep:#071533;
+    --gold:#e6bf5c; --gold2:#f3d98c; --ice:#a9c8ff; --sky:#5f9bff; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--deep)}
+  .poster{
+    width:1333px;height:2000px;position:relative;overflow:hidden;color:#fff;
+    font-family:'Playfair Display',serif;
+    /* bleu mâtiné : bleu profond moucheté */
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 15%, rgba(95,155,255,.18), transparent 70%),
+      radial-gradient(ellipse 50% 35% at 85% 55%, rgba(95,155,255,.12), transparent 70%),
+      radial-gradient(ellipse 70% 40% at 30% 90%, rgba(120,170,255,.10), transparent 70%),
+      linear-gradient(180deg,#0d2457 0%,#0b1f4a 45%,#0a1c44 100%);
+  }
+  .poster::before{ /* grain / marbrure */
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .75  0 0 0 0 1  0 0 0 1.4 -.4'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+    background-size:600px 600px;
+  }
+  .band{position:absolute;top:0;right:0;width:122px;height:100%;border-left:4px solid var(--gold)}
+  .main{position:absolute;left:0;top:0;width:1207px;height:100%;padding:0 38px}
+  .flower{position:absolute;left:22px;top:52px;width:50px;opacity:.7}
+
+  header{text-align:center;padding-top:50px}
+  .kicker{font-family:'Playfair Display SC',serif;color:var(--gold);letter-spacing:.32em;font-size:24px}
+  h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:132px;line-height:1.05;margin-top:6px;
+     text-shadow:0 4px 18px rgba(0,0,0,.35)}
+  h1 .amp{color:var(--gold)}
+  .date{font-size:30px;letter-spacing:.14em;margin-top:6px;color:#e9efff}
+  .date b{color:var(--gold);font-weight:800}
+  .hours{display:inline-flex;gap:16px;align-items:center;margin-top:18px;padding:10px 30px;border:2px solid var(--gold);
+         border-radius:40px;font-size:28px;font-weight:600;color:var(--gold2);background:rgba(7,21,51,.35)}
+  .hours span{color:#fff;font-weight:400;font-style:italic}
+  h2{font-weight:800;color:var(--gold);font-size:60px;margin-top:30px}
+  .sub{font-style:italic;font-size:27px;color:#e9efff;margin-top:4px}
+  .sub b{font-style:normal;color:var(--ice)}
+
+  .map{margin:30px 4px 0;height:600px;border-radius:28px;border:3px solid var(--gold);position:relative;overflow:hidden;
+       box-shadow:0 0 0 10px rgba(230,191,92,.12), 0 20px 50px rgba(0,0,0,.4);background:#173a86}
+  .map svg{display:block}
+
+  .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;margin-top:34px;padding:0 10px}
+  .label{font-family:'Playfair Display SC',serif;color:var(--gold);letter-spacing:.3em;font-size:22px;margin-bottom:16px}
+  ol{list-style:none}
+  li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;margin-bottom:17px}
+  .num{width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--deep);font-weight:800;font-size:19px;
+       display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(230,191,92,.25);margin-top:2px}
+  .num.home{background:#fff;color:var(--bg);font-size:20px;box-shadow:0 0 0 4px var(--gold)}
+  li strong{font-size:25px;font-weight:700;display:block;line-height:1.2}
+  li em{font-size:19px;color:#c9d7f5;font-style:normal}
+
+  .card{border:2px solid var(--gold);border-radius:22px;padding:26px 28px;background:rgba(7,21,51,.45)}
+  .card .row{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+  .card .ico{width:44px;height:44px;flex:none;border-radius:50%;background:rgba(230,191,92,.15);border:1.5px solid var(--gold);
+             display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:22px}
+  .card .t{font-size:16px;letter-spacing:.2em;color:var(--gold);font-family:'Playfair Display SC',serif}
+  .card .v{font-size:25px;font-weight:700;line-height:1.25}
+  .card .v small{display:block;font-size:20px;font-weight:400;font-style:italic;color:#c9d7f5}
+  .note{margin-top:20px;font-style:italic;font-size:20px;line-height:1.45;color:#dfe8ff}
+  .note b{color:var(--gold);font-style:normal}
+
+  footer{position:absolute;left:38px;right:38px;bottom:46px;text-align:center}
+  footer .big{font-size:36px;font-weight:700}
+  footer .addr{font-size:25px;color:#dfe8ff;margin-top:6px}
+  footer .wish{font-family:'Great Vibes',cursive;color:var(--gold);font-size:52px;margin-top:6px}
+  .credit{position:absolute;left:50px;bottom:14px;font-family:Arial,sans-serif;font-size:13px;color:#7f97c9}
+</style>
+</head>
+<body>
+<div class="poster">
+  <svg class="band" id="band" viewBox="0 0 122 2000" preserveAspectRatio="none"></svg>
+
+  <div class="main">
+    <svg class="flower" viewBox="0 0 50 50" fill="none" stroke="#a9c8ff" stroke-width="2">
+      <circle cx="25" cy="25" r="4"/><ellipse cx="25" cy="12" rx="5" ry="9"/><ellipse cx="25" cy="38" rx="5" ry="9"/>
+      <ellipse cx="12" cy="25" rx="9" ry="5"/><ellipse cx="38" cy="25" rx="9" ry="5"/></svg>
+
+    <header>
+      <div class="kicker">VOUS ÊTES INVITÉS · BONNE ANNÉE 2027</div>
+      <h1>Déjeuner <span class="amp">du</span> Nouvel An</h1>
+      <div class="date">SAMEDI <b>02</b> JANVIER <b>2027</b></div>
+      <div class="hours">De 14 h à 20 h <span>· en famille et entre amis</span></div>
+      <h2>Plan d'accès</h2>
+      <p class="sub">Depuis Yopougon, le Plateau, Adjamé, Abobo ou Cocody — <b>tous les chemins mènent au Carrefour Drogba</b></p>
+    </header>
+
+    <div class="map">
+      <svg width="1125" height="600" viewBox="0 0 1125 600">
+        <defs>
+          <pattern id="streets" width="90" height="90" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+            <path d="M0 45H90M45 0V90" stroke="#2a52a8" stroke-width="2"/>
+            <path d="M0 15H90M15 0V90M0 75H90M75 0V90" stroke="#22489a" stroke-width="1"/>
+          </pattern>
+          <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".55"/></filter>
+        </defs>
+        <rect width="1125" height="600" fill="#173a86"/>
+        <rect width="1125" height="600" fill="url(#streets)" opacity=".8"/>
+        <!-- lagune -->
+        <path d="M0 470 C120 440 200 520 330 480 C430 450 470 540 600 520 C700 505 760 560 860 545 L860 600 L0 600Z" fill="#2f63c9" opacity=".75"/>
+        <path d="M0 500 C140 470 220 560 360 515 C470 482 520 575 640 560 C720 550 780 590 840 600 L0 600Z" fill="#3a73dc" opacity=".55"/>
+        <text x="190" y="560" fill="#cfe0ff" font-family="Playfair Display" font-style="italic" font-size="30" letter-spacing="3" opacity=".85">Lagune Ébrié</text>
+
+        <!-- trajets depuis les communes (pointillés) -->
+        <g fill="none" stroke="#a9c8ff" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" opacity=".95">
+          <path d="M95 255 C200 230 300 250 395 300"/>
+          <path d="M205 120 C280 170 330 240 395 300"/>
+          <path d="M215 395 C290 395 340 350 395 300"/>
+          <path d="M370 85 C390 160 390 230 395 300"/>
+          <path d="M120 360 C220 330 300 300 395 300"/>
+        </g>
+        <!-- communes -->
+        <g font-family="Playfair Display SC" font-weight="700" font-size="21" letter-spacing="2" fill="#dfe8ff" filter="url(#sh)">
+          <g><circle cx="95" cy="255" r="8" fill="#a9c8ff"/><text x="40" y="236">YOPOUGON</text></g>
+          <g><circle cx="205" cy="120" r="8" fill="#a9c8ff"/><text x="150" y="100">ADJAMÉ</text></g>
+          <g><circle cx="370" cy="85" r="8" fill="#a9c8ff"/><text x="335" y="64">ABOBO</text></g>
+          <g><circle cx="215" cy="395" r="8" fill="#a9c8ff"/><text x="170" y="432">PLATEAU</text></g>
+          <g><circle cx="120" cy="360" r="8" fill="#a9c8ff"/></g>
+        </g>
+        <!-- Cocody en entrée -->
+        <g font-family="Playfair Display SC" font-weight="700" font-size="21" letter-spacing="2" fill="#dfe8ff" filter="url(#sh)">
+          <text x="55" y="390">COCODY</text>
+        </g>
+
+        <!-- itinéraire final (or) -->
+        <path id="route" d="M395 300 C470 300 500 225 575 215 C650 205 680 290 745 300 C820 312 845 215 905 205 C960 196 975 300 985 360 C992 400 1010 425 1040 440"
+              fill="none" stroke="#071533" stroke-width="20" stroke-linecap="round" opacity=".6"/>
+        <path d="M395 300 C470 300 500 225 575 215 C650 205 680 290 745 300 C820 312 845 215 905 205 C960 196 975 300 985 360 C992 400 1010 425 1040 440"
+              fill="none" stroke="#e6bf5c" stroke-width="12" stroke-linecap="round"/>
+        <path d="M395 300 C470 300 500 225 575 215 C650 205 680 290 745 300 C820 312 845 215 905 205 C960 196 975 300 985 360 C992 400 1010 425 1040 440"
+              fill="none" stroke="#fff6d6" stroke-width="2.5" stroke-dasharray="3 12" stroke-linecap="round"/>
+
+        <!-- repères -->
+        <g font-family="Playfair Display" font-weight="800" font-size="20" text-anchor="middle">
+          <g><circle cx="395" cy="300" r="22" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="395" y="307" fill="#071533">1</text></g>
+          <g><circle cx="575" cy="215" r="22" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="575" y="222" fill="#071533">2</text></g>
+          <g><circle cx="745" cy="300" r="22" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="745" y="307" fill="#071533">3</text></g>
+          <g><circle cx="905" cy="205" r="22" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="905" y="212" fill="#071533">4</text></g>
+          <g><circle cx="983" cy="335" r="22" fill="#e6bf5c" stroke="#071533" stroke-width="4"/><text x="983" y="342" fill="#071533">5</text></g>
+        </g>
+        <g font-family="Playfair Display" font-weight="700" font-size="22" fill="#fff" filter="url(#sh)">
+          <text x="345" y="355">Carrefour Faya</text>
+          <text x="490" y="175">Carrefour Nouveau Goudron</text>
+          <text x="660" y="352">Carrefour AB Center</text>
+          <text x="790" y="165">Rond-point de la Palmeraie</text>
+          <text x="755" y="410" font-size="20">Voie de l'ancien camp</text>
+          <text x="755" y="436" font-size="20">militaire d'Akouédo</text>
+        </g>
+        <!-- arrivée -->
+        <circle cx="1045" cy="455" r="70" fill="url(#glow)"/>
+        <circle cx="1045" cy="455" r="42" fill="none" stroke="#e6bf5c" stroke-width="2.5"/>
+        <circle cx="1045" cy="455" r="28" fill="#fff" stroke="#e6bf5c" stroke-width="5"/>
+        <text x="1045" y="465" text-anchor="middle" font-size="26" fill="#173a86">♥</text>
+        <g font-family="Playfair Display" font-weight="800" fill="#fff" filter="url(#sh)" text-anchor="end">
+          <text x="1100" y="540" font-size="26">Carrefour Drogba</text>
+          <text x="1100" y="566" font-size="19" font-weight="400" font-style="italic" fill="#f3d98c">Rue 3939, 197 · rue Youa Hélène</text>
+        </g>
+
+        <!-- légende -->
+        <g transform="translate(420,505)">
+          <rect width="300" height="78" rx="14" fill="#0b1f4a" opacity=".92"/>
+          <line x1="20" y1="27" x2="70" y2="27" stroke="#e6bf5c" stroke-width="9" stroke-linecap="round"/>
+          <text x="84" y="34" font-family="Playfair Display" font-weight="700" font-size="18" fill="#fff">Les repères à suivre</text>
+          <line x1="20" y1="55" x2="70" y2="55" stroke="#a9c8ff" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <text x="84" y="61" font-family="Playfair Display" font-style="italic" font-size="17" fill="#dfe8ff">Depuis votre commune</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="cols">
+      <div>
+        <div class="label">LES REPÈRES</div>
+        <ol>
+          <li><span class="num">1</span><div><strong>Carrefour Faya</strong><em>Point de ralliement, d'où que vous veniez</em></div></li>
+          <li><span class="num">2</span><div><strong>Carrefour Nouveau Goudron</strong><em>Continuer vers le carrefour d'AB Center</em></div></li>
+          <li><span class="num">3</span><div><strong>Carrefour d'AB Center</strong><em>Continuer vers le rond-point de la Palmeraie</em></div></li>
+          <li><span class="num">4</span><div><strong>Rond-point de la Palmeraie</strong><em>Prendre la voie de l'ancien camp militaire d'Akouédo</em></div></li>
+          <li><span class="num">5</span><div><strong>Voie de l'ancien camp militaire d'Akouédo</strong><em>La suivre jusqu'au Carrefour Drogba</em></div></li>
+          <li><span class="num home">♥</span><div><strong>Carrefour Drogba — on y est !</strong><em>Rue 3939, 197 (rue Youa Hélène)</em></div></li>
+        </ol>
+      </div>
+      <div>
+        <div class="label">EN PRATIQUE</div>
+        <div class="card">
+          <div class="row"><div class="ico">◷</div><div><div class="t">QUAND</div><div class="v">Samedi 02 janvier 2027<small>de 14 h à 20 h</small></div></div></div>
+          <div class="row"><div class="ico">⌖</div><div><div class="t">OÙ</div><div class="v">Rue 3939, 197<small>rue Youa Hélène · Carrefour Drogba</small></div></div></div>
+          <div class="row" style="margin-bottom:0"><div class="ico">✦</div><div><div class="t">AU MENU</div><div class="v">Déjeuner du Nouvel An<small>convivialité, partage et bonne humeur</small></div></div></div>
+        </div>
+        <p class="note"><b>À retenir :</b> que vous veniez de Yopougon, du Plateau, d'Adjamé, d'Abobo ou de Cocody, rejoignez le <b>Carrefour Faya</b>, puis suivez les repères jusqu'au <b>Carrefour Drogba</b>.</p>
+      </div>
+    </div>
+
+    <footer>
+      <div class="big">Déjeuner du Nouvel An · Samedi 02 janvier 2027</div>
+      <div class="addr">Rue 3939, 197 (rue Youa Hélène) · Carrefour Drogba · de 14 h à 20 h</div>
+      <div class="wish">Bonne et heureuse année 2027 !</div>
+    </footer>
+    <div class="credit">Schéma indicatif, non à l'échelle</div>
+  </div>
+</div>
+<script>
+  // bande décorative (motif en zigzag, bleus et or)
+  const s=document.getElementById('band'),N='http://www.w3.org/2000/svg',c=['#0b1f4a','#1b3f8f','#3a73dc','#a9c8ff','#e6bf5c'];
+  const sz=10,cols=12,rows=200;
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const p=(y%24<12?y%24:24-y%24); const d=Math.abs(x-p);
+    const col=d===0?4:d===1?3:d===2?2:d<5?1:(x+y)%2?1:0;
+    const r=document.createElementNS(N,'rect');r.setAttribute('x',x*sz+1);r.setAttribute('y',y*sz+1);
+    r.setAttribute('width',sz-2);r.setAttribute('height',sz-2);r.setAttribute('fill',c[col]);s.appendChild(r);
+  }
+</script>
+</body>
+</html>
