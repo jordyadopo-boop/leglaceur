@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1333">
+<title>Déjeuner du Nouvel An — 02 janvier 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,500&family=Playfair+Display+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--deep:#071533;--gold:#e6bf5c;--gold2:#f3d98c;--ice:#a9c8ff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--deep)}
+  .poster{width:1333px;height:2000px;position:relative;overflow:hidden;color:#fff;font-family:'Playfair Display',serif;
+    background:radial-gradient(ellipse 55% 30% at 50% 6%,rgba(110,170,255,.32),transparent 70%),
+      radial-gradient(ellipse 45% 30% at 8% 48%,rgba(0,200,255,.14),transparent 70%),
+      radial-gradient(ellipse 45% 30% at 95% 70%,rgba(140,110,255,.16),transparent 70%),
+      radial-gradient(ellipse 70% 22% at 50% 100%,rgba(230,191,92,.16),transparent 70%),
+      linear-gradient(170deg,#06102b 0%,#0c2a66 30%,#0a1f50 60%,#040b22 100%)}
+  #bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .poster::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .75  0 0 0 0 1  0 0 0 1.4 -.4'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");background-size:600px 600px}
+  .main{position:absolute;left:0;top:0;width:1333px;height:100%;padding:0 60px}
+  header{text-align:center;padding-top:34px}
+  .kicker{font-family:'Playfair Display SC',serif;color:var(--gold);letter-spacing:.3em;font-size:34px;text-shadow:0 0 18px rgba(230,191,92,.45)}
+  h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:118px;line-height:1.02;text-shadow:0 0 30px rgba(120,180,255,.45),0 4px 18px rgba(0,0,0,.4)}
+  h1 .g{color:var(--gold)}
+  .date{font-size:46px;letter-spacing:.12em;color:#fff;font-weight:600;text-shadow:0 0 20px rgba(120,180,255,.4)}
+  .date b{color:var(--gold);font-weight:800}
+  .hours{display:inline-block;margin-top:12px;padding:6px 40px;border:3px solid var(--gold);border-radius:50px;font-size:40px;font-weight:700;color:var(--gold2);background:rgba(6,16,43,.55);box-shadow:0 0 22px rgba(230,191,92,.45),inset 0 0 14px rgba(230,191,92,.25)}
+  .ttl{display:flex;align-items:baseline;justify-content:space-between;width:960px;margin:18px auto 8px}
+  .ttl h2{font-weight:800;color:var(--gold);font-size:38px}
+  .ttl p{font-style:italic;font-size:20px;color:#dfe8ff}
+  .map svg{width:100%;height:auto}
+  .map{width:960px;margin:0 auto;border-radius:22px;border:3px solid var(--gold);overflow:hidden;box-shadow:0 0 0 8px rgba(230,191,92,.12),0 0 40px rgba(90,160,255,.35),0 16px 40px rgba(0,0,0,.5);line-height:0}
+  .label{font-family:'Playfair Display SC',serif;color:var(--gold);letter-spacing:.3em;font-size:20px;width:960px;margin:16px auto 8px}
+  .label.rep{width:auto;font-size:28px;margin:24px 6px 14px}
+  svg text{font-family:'Playfair Display',serif}
+  .com{font-family:'Playfair Display SC',serif!important;font-weight:700;font-size:19px;letter-spacing:1.5px;fill:#fff;paint-order:stroke;stroke:#071533;stroke-width:5px}
+  .km{font-family:'Playfair Display',serif;font-size:15px;fill:var(--gold2);letter-spacing:0}
+  .dest{font-weight:800;font-size:19px;fill:#fff;paint-order:stroke;stroke:#071533;stroke-width:5px}
+  .zoom{font-style:italic;font-size:15px;fill:var(--gold2);paint-order:stroke;stroke:#071533;stroke-width:4px}
+  .water{font-style:italic;font-size:26px;letter-spacing:3px;fill:#cfe0ff;opacity:.85}
+  .lg{font-size:16px;fill:#fff}
+  .n{font-weight:800;font-size:20px;fill:#071533}
+  .na{font-weight:800;font-size:15px;fill:#071533}
+  .lb{font-weight:800;font-size:21px;fill:#fff;paint-order:stroke;stroke:#071533;stroke-width:6px}
+  .sm{font-weight:700;font-size:16px;fill:#dfe8ff;paint-order:stroke;stroke:#071533;stroke-width:5px}
+  .arr{font-style:italic;font-weight:600;font-size:18px;fill:var(--ice);paint-order:stroke;stroke:#071533;stroke-width:5px}
+  .turn{font-style:italic;font-weight:700;font-size:19px;fill:var(--gold2);paint-order:stroke;stroke:#071533;stroke-width:5px}
+  .var{font-weight:800;font-size:19px;fill:var(--ice);paint-order:stroke;stroke:#071533;stroke-width:6px}
+  .vars{font-style:italic;font-size:16px;fill:#dfe8ff;paint-order:stroke;stroke:#071533;stroke-width:5px}
+  .dest2{font-weight:800;font-size:24px;fill:#fff;paint-order:stroke;stroke:#071533;stroke-width:6px}
+  .addr{font-style:italic;font-weight:600;font-size:18px;fill:var(--gold2);paint-order:stroke;stroke:#071533;stroke-width:5px}
+  ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:44px;row-gap:18px;padding:0 6px}
+  li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start}
+  .num{width:44px;height:44px;box-shadow:0 0 14px rgba(230,191,92,.5);border-radius:50%;background:var(--gold);color:var(--deep);font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .num.a{background:var(--ice);font-size:20px}
+  .num.h{background:#fff;color:#173a86;box-shadow:0 0 0 3px var(--gold)}
+  li strong{font-size:31px;font-weight:700;display:block;line-height:1.2}
+  li em{font-size:23px;color:#d3def7;font-style:normal;line-height:1.3;display:block}
+  li em b{color:var(--gold2);font-weight:700}
+  footer{position:absolute;left:60px;right:60px;bottom:34px;text-align:center}
+  footer .big{font-size:30px;font-weight:700}
+  footer .big b{color:var(--gold)}
+  footer .wish{font-family:'Great Vibes',cursive;color:var(--gold);font-size:46px;line-height:1.1}
+  .credit{position:absolute;left:60px;bottom:12px;font-family:Arial,sans-serif;font-size:12px;color:#7f97c9}
+</style>
+</head>
+<body>
+<div class="poster">
+  <svg id="bg" viewBox="0 0 1333 2000"></svg>
+  <div class="main">
+    <header>
+      <div class="kicker">VOUS ÊTES INVITÉS · BONNE ANNÉE 2027</div>
+      <h1>Déjeuner <span class="g">du</span> Nouvel An</h1>
+      <div class="date">SAMEDI <b>02</b> JANVIER <b>2027</b></div>
+      <div class="hours">De 14 h à 20 h</div>
+    </header>
+
+    <div class="ttl"><h2>Plan d'accès</h2><p>Depuis Yopougon, le Plateau, Adjamé, Abobo ou Cocody</p></div>
+    <div class="map">%%MAIN%%</div>
+
+    <div class="label">L'ARRIVÉE · BOULEVARD MITTERRAND → ABATTA</div>
+    <div class="map">%%INSET%%</div>
+
+    <div class="label rep">LES REPÈRES, DANS L'ORDRE</div>
+    <ol>
+      <li><span class="num">1</span><div><strong>Rond-point de la Palmeraie</strong><em>Bd Mitterrand, direction Bingerville : tout droit</em></div></li>
+      <li><span class="num">4</span><div><strong>Carrefour AB Center</strong><em>Continuer tout droit sur la route d'Abatta</em></div></li>
+      <li><span class="num">2</span><div><strong>Carrefour Faya</strong><em>Toujours tout droit sur le boulevard</em></div></li>
+      <li><span class="num h">♥</span><div><strong>Carrefour Drogba</strong><em><b>Vous y êtes :</b> rue 3939, 197 (rue Youa Hélène)</em></div></li>
+      <li><span class="num">3</span><div><strong>Carrefour Nouveau Goudron</strong><em><b>Tourner à droite</b> : route d'Abatta</em></div></li>
+      <li><span class="num a">A</span><div><strong>Variante : l'ancien camp</strong><em>Après le rond-point de l'ancien camp d'Akouédo, <b>à droite</b> : longer le camp militaire jusqu'à AB Center (4).</em></div></li>
+    </ol>
+
+    <footer>
+      <div class="big">Samedi <b>02 janvier 2027</b> · de 14 h à 20 h · Carrefour Drogba</div>
+      <div class="wish">Bonne et heureuse année 2027 !</div>
+    </footer>
+    <div class="credit">Fond de carte © les contributeurs OpenStreetMap · itinéraires OSRM · distances indicatives</div>
+  </div>
+</div>
+<script>
+(function(){
+const N='http://www.w3.org/2000/svg',s=document.getElementById('bg');
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+s.innerHTML=`<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bfe0ff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#bfe0ff" stop-opacity=".9"/></linearGradient>
+<linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#d9a73c"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb4ff" stop-opacity="0"/><stop offset="1" stop-color="#5fb4ff" stop-opacity=".35"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<symbol id="fl" viewBox="-22 -4 44 132" overflow="visible">
+ <path d="M-12 0 L12 0 L9 46 Q7 62 0 66 Q-7 62 -9 46 Z" fill="url(#ch)" fill-opacity=".85"/>
+ <path d="M-12 0 L12 0 L11.2 14 L-11.2 14 Z" fill="#fff8e0" fill-opacity=".8"/>
+ <path d="M-12 0 L12 0 L9 46 Q7 62 0 66 Q-7 62 -9 46 Z" fill="none" stroke="url(#gl)" stroke-width="2"/>
+ <path d="M0 66 L0 116 M-14 120 Q0 113 14 120" stroke="#cfe6ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <circle cx="-3" cy="40" r="1.6" fill="#fff"/><circle cx="3" cy="30" r="1.3" fill="#fff"/><circle cx="-1" cy="22" r="1.1" fill="#fff"/><circle cx="2" cy="50" r="1.2" fill="#fff"/>
+</symbol>
+<symbol id="toast" viewBox="-60 -30 120 150" overflow="visible">
+ <use href="#fl" x="-22" y="-4" width="44" height="132" transform="translate(-14 0) rotate(-16 0 60)"/>
+ <use href="#fl" x="-22" y="-4" width="44" height="132" transform="translate(14 0) rotate(16 0 60)"/>
+ <g stroke="#ffe9a8" stroke-width="2.5" stroke-linecap="round"><path d="M0 -8 L0 -22"/><path d="M-10 -5 L-19 -15"/><path d="M10 -5 L19 -15"/></g>
+ <circle cx="-4" cy="-26" r="2.2" fill="#fff"/><circle cx="7" cy="-30" r="1.6" fill="#fff"/><circle cx="-9" cy="-34" r="1.3" fill="#fff"/>
+</symbol>
+</defs>`;
+const g=(h)=>{s.insertAdjacentHTML('beforeend',h)};
+// futuristic perspective grid at bottom
+let grid='<g opacity=".55" stroke="url(#gr)" stroke-width="1.4" fill="none">';
+for(let k=-14;k<=14;k++)grid+=`<line x1="${666+k*18}" y1="1560" x2="${666+k*150}" y2="2000"/>`;
+for(let k=0;k<9;k++){const y=1560+Math.pow(k/8,1.9)*440;grid+=`<line x1="0" y1="${y}" x2="1333" y2="${y}"/>`}
+g(grid+'</g>');
+// diagonal light streaks
+g(`<g opacity=".18" stroke="#9fd0ff" stroke-width="2"><line x1="-100" y1="420" x2="700" y2="-80"/><line x1="900" y1="2100" x2="1500" y2="1300"/><line x1="-50" y1="1500" x2="400" y2="1180"/><line x1="1050" y1="380" x2="1450" y2="80"/></g>`);
+// HUD rings
+g(`<g fill="none" stroke="#7fc0ff" opacity=".22"><circle cx="1240" cy="150" r="120" stroke-dasharray="4 10"/><circle cx="1240" cy="150" r="88"/><circle cx="90" cy="1720" r="140" stroke-dasharray="2 8"/><circle cx="90" cy="1720" r="100"/></g>`);
+// stars / sparkles
+for(let k=0;k<170;k++){const x=rnd()*1333,y=rnd()*2000,r=rnd()*1.6+.4;g(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${rnd()<.3?'#ffe9a8':'#cfe6ff'}" opacity="${(rnd()*.6+.25).toFixed(2)}"/>`)}
+const spark=(x,y,r)=>g(`<path d="M${x} ${y-r} L${x+r*.22} ${y-r*.22} L${x+r} ${y} L${x+r*.22} ${y+r*.22} L${x} ${y+r} L${x-r*.22} ${y+r*.22} L${x-r} ${y} L${x-r*.22} ${y-r*.22}Z" fill="#fff3c8" filter="url(#glow)" opacity=".85"/>`);
+[[120,70,14],[1210,300,11],[70,600,10],[1280,900,12],[40,1250,9],[1290,1480,10],[1180,1820,13],[220,1880,9],[400,30,8],[930,40,9]].forEach(a=>spark(...a));
+// champagne glasses everywhere (behind content)
+const glasses=[ // x,y,size,rot,op,type
+ [95,170,150,-12,.75,'toast'],[1235,175,150,12,.75,'toast'],
+ [30,330,80,-8,.4,'fl'],[1300,360,80,10,.4,'fl'],
+ [30,650,90,-15,.38,'toast'],[1300,620,90,15,.38,'toast'],[45,930,70,8,.35,'fl'],[1290,980,72,-10,.35,'fl'],
+ [30,1180,90,12,.35,'toast'],[1300,1250,85,-12,.35,'toast'],[38,1450,70,-10,.38,'fl'],[1295,1440,70,10,.38,'fl'],
+ 
+ [666,1800,80,0,.55,'toast'],[470,1810,55,-16,.35,'fl'],[862,1810,55,16,.35,'fl'],[70,1880,110,-10,.6,'toast'],[1263,1880,110,10,.6,'toast']];
+glasses.forEach(([x,y,sz,r,o,ty])=>{const w=ty==='toast'?sz:sz*0.34,h=ty==='toast'?sz*1.25:sz;
+ g(`<g opacity="${o}" transform="translate(${x} ${y}) rotate(${r})" filter="url(#glow)"><use href="#${ty}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}"/></g>`)});
+// rising bubbles
+for(let k=0;k<70;k++){const x=rnd()*1333,y=rnd()*2000,r=rnd()*4+1.5;g(`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="none" stroke="#cfe6ff" stroke-width="1" opacity="${(rnd()*.35+.15).toFixed(2)}"/>`)}
+})();
+</script>
+</body>
+</html>
