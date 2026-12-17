@@ -11,8 +11,17 @@ def txt(x,y,s,fs,anchor='start',w=600,col=NAVY):
 def dot(x,y,r):return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" stroke="{GOLD}" stroke-width="{r*.45}"/><circle cx="{x}" cy="{y}" r="{r*.4}" fill="{NAVY}"/>'
 def badge(x,y,n,r):return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{NAVY}" stroke="{GOLD2}" stroke-width="{r*.22}"/><text x="{x}" y="{y+r*.36}" font-size="{r*1.05}" font-weight="700" text-anchor="middle" fill="#fff" font-family="Playfair Display,serif">{n}</text>'
 def dest(x,y,r):
-  return (f'<circle cx="{x}" cy="{y}" r="{r*1.9}" fill="{GOLD2}" fill-opacity=".35"/><circle cx="{x}" cy="{y}" r="{r}" fill="{NAVY}" stroke="{GOLD2}" stroke-width="{r*.2}"/>'
-   f'<path d="M{x} {y-r*.55}V{y+r*.55}M{x-r*.38} {y-r*.18}H{x+r*.38}" stroke="{GOLD2}" stroke-width="{r*.17}" stroke-linecap="round"/>')
+  h=r*1.75
+  o=(f'<circle cx="{x}" cy="{y}" r="{r*1.5}" fill="{GOLD2}" fill-opacity=".45"/><circle cx="{x}" cy="{y}" r="{r*2.3}" fill="none" stroke="{GOLD}" stroke-width="{r*.1}" stroke-opacity=".8"/>'
+     f'<circle cx="{x}" cy="{y}" r="{r*.32}" fill="{NAVY}" stroke="#fff" stroke-width="{r*.1}"/>'
+     f'<path d="M{x} {y}C{x-r*.6} {y-h*.45} {x-r} {y-h*.7} {x-r} {y-h}A{r} {r} 0 1 1 {x+r} {y-h}C{x+r} {y-h*.7} {x+r*.6} {y-h*.45} {x} {y}Z" fill="{NAVY}" stroke="#fff" stroke-width="{r*.16}" stroke-linejoin="round"/>'
+     f'<circle cx="{x}" cy="{y-h}" r="{r*.72}" fill="none" stroke="{GOLD2}" stroke-width="{r*.1}"/>'
+     f'<path d="M{x} {y-h-r*.5}V{y-h+r*.5}M{x-r*.34} {y-h-r*.16}H{x+r*.34}" stroke="{GOLD2}" stroke-width="{r*.16}" stroke-linecap="round"/>')
+  return o
+def pill(x,y,s,fs):
+  w=len(s)*fs*.66+fs*1.6;hh=fs*1.8
+  return (f'<rect x="{x-w/2}" y="{y-hh/2}" width="{w}" height="{hh}" rx="{hh/2}" fill="{NAVY}" stroke="{GOLD2}" stroke-width="{fs*.12}"/>'
+          f'<text x="{x}" y="{y+fs*.36}" font-size="{fs}" font-weight="800" text-anchor="middle" fill="{GOLD2}" letter-spacing="{fs*.06}">{s}</text>')
 DEFS=f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{GOLD2}"/><stop offset=".5" stop-color="{GOLD}"/><stop offset="1" stop-color="#b3841f"/></linearGradient></defs>'
 M=d['main'];P=d['mainP']
 s=[f'<svg viewBox="0 0 1900 1640" xmlns="http://www.w3.org/2000/svg" font-family="Montserrat,sans-serif">{DEFS}<image href="fond-principal.jpg" width="1900" height="1640"/>']
@@ -26,7 +35,7 @@ for k,lab,dx,dy in L:
 x,y=P['hotel'];s.append(dot(x,y,9));s.append(txt(x-18,y-24,'Hôtel le Fromager',26,'end'))
 for k,dx,dy in [('1',-44,-6),('2',-46,8),('3',-4,52),('4',-8,48)]:
   x,y=M[k][0];s.append(badge(x+dx,y+dy,k,25))
-x,y=P['dest'];s.append(dest(x,y,26));s.append(txt(x+10,y+72,'Réception',34,'middle',700))
+x,y=P['dest'];s.append(dest(x,y,40));s.append(pill(x+10,y+108,'✝ RÉCEPTION ICI',32))
 s.append(f'<g transform="translate(1810,95)"><circle r="44" fill="#fff" fill-opacity=".9" stroke="{GOLD}" stroke-width="3"/><path d="M0 -32L13 10L0 2L-13 10Z" fill="{NAVY}"/><text y="30" font-size="22" font-weight="700" text-anchor="middle" fill="{NAVY}">N</text></g>')
 s.append('</svg>');main=''.join(s)
 I=d['ins'];Q=d['insP']
@@ -36,7 +45,7 @@ s.append(txt(640,190,'Voie Y4',40,'middle',700,'#6b5a2a'))
 x,y=Q['exit'];s.append(dot(x,y,16));s.append(txt(x+30,y+14,'Sortir de la Y4 ici',38))
 x,y=Q['jct'];s.append(dot(x,y,16));s.append(txt(x+90,y+70,'Tourner à gauche',38,'middle'))
 x,y=Q['hotel'];s.append(dot(x,y,16));s.append(txt(x+25,y-40,'Hôtel le Fromager',38,'end'))
-x,y=Q['dest'];s.append(dest(x,y,40));s.append(txt(x,y+105,'Réception',44,'middle',700))
+x,y=Q['dest'];s.append(dest(x,y,58));s.append(pill(x,y+165,'✝ RÉCEPTION ICI',44))
 s.append(txt(170,1030,'← depuis Agora d’Abobo (trajet 1)',30,'start',600))
 s.append('</svg>');ins=''.join(s)
 t=open('tpl.html').read().replace('%%MAIN%%',main).replace('%%INSET%%',ins)
