@@ -43,3 +43,26 @@ t=open('tpl.html').read().replace('%%MAIN%%',main).replace('%%INSET%%',ins)
 for k,v in d['km'].items():t=t.replace(f'%%KM{k}%%',str(v).replace('.',','))
 t=t.replace('fond-','fond-')
 open('../index.html','w').write(t)
+# --- pages séparées : plan.html et trajets.html ---
+full=open('../index.html').read()
+head=full[:full.index('<div class="ttl">')]
+tail=full[full.index('<div class="credit">'):]
+items=full[full.index('<ol>')+4:full.index('<li class="foot">')]
+CSS='''<style>.poster{height:auto;padding-bottom:84px}.leg{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:22px auto 0;width:1240px}
+.leg span{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border:1px solid rgba(201,154,46,.5);border-radius:30px;background:rgba(255,255,255,.85);font-weight:700;font-size:19px}
+.leg .num{flex:0 0 34px;height:34px;font-size:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:1240px;margin:24px auto 0;text-align:left}
+.grid li{height:100%}.foot{margin-top:22px}</style></head>'''
+head=head.replace('</head>',CSS,1)
+names=['Par Abobo',"Par Abobo Baoulé","Par le CHU d'Angré","Par le Château d'Angré"]
+leg=''.join(f'<span><div class="num">{i+1}</div>{n}</span>' for i,n in enumerate(names))
+plan=head+f'<div class="ttl"><i></i><h2>Plan d\'accès · 4 trajets</h2><i></i></div><div class="map">{main}</div><div class="leg">{leg}</div><div class="foot">Détail des trajets sur l\'image suivante ✦</div></div>'+tail
+# encart élargi pour la page trajets
+ins2=ins.replace('viewBox="150 60 1000 1000"','viewBox="120 130 1160 820"').replace('y="1030"','y="925"')
+p2=I['2'];ex=[(x,y) for x,y in p2 if x<1270];xr,yr=max(ex)
+p1=[(x,y) for x,y in I['1'] if x>130];xl,yl=min(p1)
+b=badge(xr-30,yr-62,'2·3·4',34).replace('font-size="35.7"','font-size="20"')
+b=f'<rect x="{xr-140}" y="{yr-100}" width="130" height="56" rx="28" fill="{NAVY}" stroke="{GOLD2}" stroke-width="6"/><text x="{xr-75}" y="{yr-62}" font-size="30" font-weight="700" text-anchor="middle" fill="#fff" font-family="Playfair Display,serif">2 · 3 · 4</text>'
+b+=badge(xl+40,yl-62,'1',30)
+ins2=ins2.replace('</svg>',b+'</svg>')
+traj=head+f'<div class="ttl"><i></i><h2>Les 4 trajets · arrivée</h2><i></i></div><div class="map">{ins2}</div><ol class="grid">{items}</ol><div class="foot">Merci de confirmer votre présence ✦</div></div>'+tail
+open('../plan.html','w').write(plan);open('../trajets.html','w').write(traj)

@@ -57,9 +57,9 @@ li p{font-size:16.5px;line-height:1.35;font-weight:500;color:#33446f}
 <div class="credit">Fond de carte © les contributeurs OpenStreetMap · itinéraires OSRM · distances indicatives</div>
 </div>
 <script>
-const s=document.getElementById('deco');let h='';
+const s=document.getElementById('deco');let h='';const H=document.querySelector('.poster').offsetHeight;s.setAttribute('viewBox','0 0 1333 '+H);
 const st=(x,y,r,o)=>`<path transform="translate(${x} ${y})" d="M0 ${-r}C${r*.15} ${-r*.15} ${r*.15} ${-r*.15} ${r} 0C${r*.15} ${r*.15} ${r*.15} ${r*.15} 0 ${r}C${-r*.15} ${r*.15} ${-r*.15} ${r*.15} ${-r} 0C${-r*.15} ${-r*.15} ${-r*.15} ${-r*.15} 0 ${-r}Z" fill="#d4a93e" opacity="${o}"/>`;
-[[90,120,16,.9],[150,210,8,.7],[1240,150,18,.9],[1180,90,9,.7],[1270,260,7,.6],[70,330,9,.6],[1210,330,11,.8],[250,80,7,.6],[1080,60,7,.6],[60,2050,12,.8],[1270,2040,14,.8],[1230,2110,7,.6],[120,2110,7,.6]].forEach(a=>h+=st(...a));
+[[90,120,16,.9],[150,210,8,.7],[1240,150,18,.9],[1180,90,9,.7],[1270,260,7,.6],[70,330,9,.6],[1210,330,11,.8],[250,80,7,.6],[1080,60,7,.6],[60,H-100,12,.8],[1270,H-110,14,.8],[1230,H-40,7,.6],[120,H-40,7,.6]].forEach(a=>h+=st(...a));
 const leaf=(x,y,a,c)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C10 -40 10 -90 0 -130" stroke="${c}" stroke-width="3" fill="none"/>${[20,45,70,95,118].map((t,i)=>`<ellipse cx="${i%2?10:-10}" cy="${-t}" rx="7" ry="17" transform="rotate(${i%2?35:-35} ${i%2?10:-10} ${-t})" fill="${c}" opacity=".85"/>`).join('')}</g>`;
 h+=leaf(40,260,30,'#9ec3ea')+leaf(70,250,10,'#d4a93e')+leaf(1293,260,-30,'#9ec3ea')+leaf(1263,250,-10,'#d4a93e');
 s.innerHTML=h;
